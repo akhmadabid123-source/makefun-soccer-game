@@ -59,10 +59,13 @@ export function createRenderer(canvas) {
       ctx.beginPath();
       ctx.arc(x0 + dir * 150, CENTRE.y, 62, side === 0 ? -Math.PI / 3 : Math.PI - Math.PI / 3, side === 0 ? Math.PI / 3 : Math.PI + Math.PI / 3);
       ctx.stroke();
-      // Corner arcs.
+      // Corner arcs: quarter arcs hugging each corner, inside the pitch.
       for (const cy of [PITCH.y, PITCH.y + PITCH.height]) {
+        const top = cy === PITCH.y;
+        const start = side === 0 ? (top ? 0 : -Math.PI / 2) : (top ? Math.PI / 2 : Math.PI);
+        const end = start + Math.PI / 2;
         ctx.beginPath();
-        ctx.arc(x0, cy, 18, 0, Math.PI * 2);
+        ctx.arc(x0, cy, 18, start, end);
         ctx.stroke();
       }
     }
